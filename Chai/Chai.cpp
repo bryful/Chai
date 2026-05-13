@@ -10,6 +10,9 @@
 #include "chaiscript/extras/math.hpp"
 #include "chaiscript/extras/string_methods.hpp"
 
+#include  "SimpleDxfWriter.h"
+
+
 std::string to_upper(const std::string& s) {
 	std::string result = s;
 	std::transform(result.begin(), result.end(), result.begin(), ::toupper);
@@ -38,6 +41,27 @@ double stringToNum(const std::string& t_str) {
 	catch (...) {
 		// 変換に失敗した場合は 0 を返す
 		return 0.0;
+	}
+}
+void to_dxf(const std::string& filename) {
+	SimpleDxfWriter dxf;
+	if (dxf.open(filename)) {
+
+		// Pntを使った単一の線
+		Pnt start = { 0, 0 };
+		Pnt end = { 100, 100 };
+		dxf.writeLine(start, end, "MainLines");
+
+		// Pntを使った円
+		Pnt center = { 50, 50 };
+		dxf.writeCircle(center, 25.0, "Circles");
+
+		// std::vectorを使ったポリライン
+		std::vector<Pnt> path = { {0,0}, {20,10}, {40,0}, {60,10} };
+		dxf.writePolyline(path, "Path");
+
+		dxf.close();
+
 	}
 }
 void usage(const char* program_name) {
@@ -74,6 +98,7 @@ int main(int argc, char* argv[]) {
 	chai.add(chaiscript::fun(&to_hex_with_width), "toHex");
 	chai.add(chaiscript::fun(&stringToNum), "toNum");
 
+	chai.add(chaiscript::fun(&to_dxf), "toDxf");
  	if (argc < 2) {
 		std::cerr << "Usage: " << argv[0] << " <script_file_or_expression>" << std::endl;
 		return 1;

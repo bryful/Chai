@@ -132,6 +132,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Chai.cpp" />
+    <ClCompile Include="SimpleDxfWriter.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\chaiscript\chaiscript.hpp" />

@@ -18,6 +18,9 @@
     <ClCompile Include="Chai.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="SimpleDxfWriter.h">
+      <Filter>header</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\chaiscript\chaiscript.hpp">
