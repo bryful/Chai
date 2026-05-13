@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Chai/Chai.vcxproj" Id="1019ca6a-e164-4f9f-9794-25a2177cdf9f" />
+</Solution>
